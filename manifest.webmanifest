@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Bill tracker",
-  "short_name": "Bill tracker",
+  "name": "T-28",
+  "short_name": "T-28",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
