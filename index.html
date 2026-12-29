@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#f3f4f3" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#101214" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/rm-192.png">
+<link rel="apple-touch-icon" href="icons/rm-180.png">
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}
@@ -21,7 +21,7 @@ main{width:min(400px,100%);display:grid;gap:16px}img{width:84px;height:84px;bord
 label.go,button{display:grid;place-items:center;width:100%;min-height:52px;border:0;border-radius:99px;background:light-dark(#24292d,#e6e9eb);color:light-dark(#fff,#101214);font:inherit;font-weight:500;position:relative;cursor:pointer}label.go input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}label.go:focus-within{outline:3px solid #3a70b8;outline-offset:2px}
 summary{min-height:44px;display:flex;align-items:center;color:light-dark(#646b71,#9aa3aa);cursor:pointer}textarea{width:100%;height:110px;margin-bottom:12px;padding:14px;border:0;border-radius:16px;background:light-dark(#fff,#1a1d20);color:inherit;font:16px/1.4 ui-monospace,Menlo,monospace;resize:none}
 </style></head><body>
-<main id="lock" hidden><img src="icons/icon-180.png" alt=""><h1>Locked</h1><p id="say">Choose your private file to unlock. You only do this once on each phone.</p><p id="err" role="alert"></p>
+<main id="lock" hidden><img src="icons/rm-180.png" alt=""><h1>Locked</h1><p id="say">Choose your private file to unlock. You only do this once on each phone.</p><p id="err" role="alert"></p>
 <label class="go">Choose private file<input type="file" id="file"></label>
 <details><summary>Paste it instead</summary><textarea id="txt" aria-label="Contents of your private file" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="use">Unlock</button></details></main>
 <script>
