@@ -1,5 +1,5 @@
 // Keeps a copy of the app on the phone so it opens without internet. Online, the newest version is used.
-const NAME = 'bill-tracker-v6', FILES = ['./', 'app.enc', 'manifest.webmanifest', 'fonts/geist.woff2', 'icons/note-180.png', 'icons/note-192.png', 'icons/note-512.png'];
+const NAME = 'bill-tracker-v7', FILES = ['./', 'app.enc', 'manifest.webmanifest', 'fonts/geist.woff2', 'icons/full-180.png', 'icons/full-192.png', 'icons/full-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('bill-tracker-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
