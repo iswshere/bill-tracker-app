@@ -8,22 +8,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="T-28">
-<meta name="theme-color" content="#f3f4f3" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#101214" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0a0b0b">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/full-192.png">
 <link rel="apple-touch-icon" href="icons/full-180.png">
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:light-dark(#f3f4f3,#101214);color:light-dark(#24292d,#e6e9eb);font:17px/1.45 Geist,-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
-main{width:min(400px,100%);display:grid;gap:16px}img{width:84px;height:84px;border-radius:20px}h1{margin:0;font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1.1}p{margin:0;color:light-dark(#646b71,#9aa3aa)}#err{color:light-dark(#b8402f,#f09a8b)}#err:empty{display:none}
-label.go,button{display:grid;place-items:center;width:100%;min-height:52px;border:0;border-radius:99px;background:light-dark(#24292d,#e6e9eb);color:light-dark(#fff,#101214);font:inherit;font-weight:500;position:relative;cursor:pointer}label.go input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}label.go:focus-within{outline:3px solid #3a70b8;outline-offset:2px}
-summary{min-height:44px;display:flex;align-items:center;color:light-dark(#646b71,#9aa3aa);cursor:pointer}textarea{width:100%;height:110px;margin-bottom:12px;padding:14px;border:0;border-radius:16px;background:light-dark(#fff,#1a1d20);color:inherit;font:16px/1.4 ui-monospace,Menlo,monospace;resize:none}
+@font-face{font-family:Doto;src:url(fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#0a0b0b}body{margin:0;min-height:100dvh;display:grid;color:#f4f5ef;font:17px/1.45 Geist,-apple-system,system-ui,sans-serif;letter-spacing:-.012em;background:radial-gradient(120% 60% at 90% -5%,#33421a,#0000 70%),#0a0b0b}
+main{width:min(440px,100%);margin:auto;min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));display:grid;grid-template-rows:1fr auto;gap:28px}
+.tp{align-self:center}img{width:104px;height:104px;border-radius:25px;display:block;margin-bottom:26px;box-shadow:0 20px 50px #000a}h1{margin:0 0 12px;font:900 min(112px,28vw)/.8 Doto,monospace;letter-spacing:-.06em;color:#b6f253}p{margin:0;color:#a7ab9f;max-width:21em}
+.bt{display:grid;gap:12px}#err{color:#ff9079}#err:empty{display:none}
+label.go,button{display:grid;place-items:center;width:100%;min-height:60px;border:0;border-radius:99px;background:#b6f253;color:#10120d;font:inherit;font-size:18px;font-weight:600;position:relative;cursor:pointer}label.go input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}label.go:focus-within,button:focus-visible{outline:3px solid #b7b4ff;outline-offset:3px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;color:#a7ab9f;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}textarea{width:100%;height:110px;margin:4px 0 12px;padding:14px;border:0;border-radius:20px;background:#1f2222;color:inherit;font:16px/1.4 ui-monospace,Menlo,monospace;resize:none}
 </style></head><body>
-<main id="lock" hidden><img src="icons/full-180.png" alt=""><h1>Locked</h1><p id="say">Choose your private file to unlock. You only do this once on each phone.</p><p id="err" role="alert"></p>
-<label class="go">Choose private file<input type="file" id="file"></label>
-<details><summary>Paste it instead</summary><textarea id="txt" aria-label="Contents of your private file" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="use">Unlock</button></details></main>
+<main id="lock" hidden><div class="tp"><img src="icons/full-180.png" alt=""><h1>T-28</h1><p id="say">Locked. Choose your private file to open it. You only do this once on each phone.</p></div>
+<div class="bt"><p id="err" role="alert"></p><label class="go">Choose private file<input type="file" id="file"></label>
+<details><summary>Paste it instead</summary><textarea id="txt" aria-label="Contents of your private file" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="use">Unlock</button></details></div></main>
 <script>
 (() => {
   // The app itself is app.enc, encrypted with AES-256-GCM. The key is in the owner's private file and is never on this site.
